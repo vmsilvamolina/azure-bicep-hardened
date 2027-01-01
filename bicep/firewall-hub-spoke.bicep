@@ -1,11 +1,16 @@
+@description('Región de los recursos. Default: la del resource group')
 param location string = resourceGroup().location
 
 @description('Prefijo de nombres de recursos')
 param namePrefix string = 'hubspoke'
 
+@description('Address space de la VNet hub')
 param hubVnetAddressPrefix string = '10.0.0.0/16'
+@description('Prefijo de AzureFirewallSubnet (/26 mínimo)')
 param hubFirewallSubnetPrefix string = '10.0.0.0/26'
+@description('Address space de la VNet spoke')
 param spokeVnetAddressPrefix string = '10.1.0.0/16'
+@description('Prefijo de la subnet de workload del spoke')
 param spokeWorkloadSubnetPrefix string = '10.1.0.0/24'
 
 var hubVnetName = '${namePrefix}-hub-vnet'

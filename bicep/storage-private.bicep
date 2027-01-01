@@ -1,7 +1,9 @@
 @minLength(3)
 @maxLength(24)
+@description('Nombre global del storage account: 3-24 caracteres, minúsculas y números')
 param storageAccountName string
 
+@description('Región de los recursos. Default: la del resource group')
 param location string = resourceGroup().location
 
 @description('Resource ID de una subnet existente para el private endpoint. Vacío = el template crea su propia VNet. Se pasa junto con vnetId')

@@ -5,6 +5,7 @@ import { allMetrics, logsEnabled } from 'modules/diagnostics.bicep'
 @description('Nombre base de los recursos')
 param appName string
 
+@description('Región de los recursos. Default: la del resource group')
 param location string = resourceGroup().location
 
 @description('Resource ID de la VNet existente (para linkear las private DNS zones). Vacío = el template crea su propia VNet con las dos subnets')
@@ -35,8 +36,10 @@ param allowedIngressCidrs string[] = []
 param zoneRedundant bool = true
 
 @minValue(1)
+@description('Réplicas mínimas de la app (2+ para alta disponibilidad entre zonas)')
 param minReplicas int = 2
 
+@description('Réplicas máximas del autoscaler')
 param maxReplicas int = 5
 
 @description('Resource ID del Log Analytics workspace. Vacío = el template crea uno')

@@ -1,4 +1,5 @@
 @minLength(1)
+@description('Nombre base de los recursos (plan, web app, perfil de Front Door)')
 param appName string
 
 @minLength(1)
@@ -8,6 +9,7 @@ param frontDoorEndpointPrefix string
 @allowed(['Standard_AzureFrontDoor', 'Premium_AzureFrontDoor'])
 param frontDoorSku string = 'Premium_AzureFrontDoor'
 
+@description('Región de los recursos. Default: la del resource group')
 param location string = resourceGroup().location
 
 var appServicePlanName = 'AppServicePlan-${appName}'

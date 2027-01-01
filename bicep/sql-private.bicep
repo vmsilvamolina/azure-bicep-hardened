@@ -4,6 +4,7 @@ param sqlServerName string
 @description('Nombre de la base de datos')
 param databaseName string
 
+@description('Región de los recursos. Default: la del resource group')
 param location string = resourceGroup().location
 
 @description('Object ID del admin de Azure AD (usuario o grupo)')
