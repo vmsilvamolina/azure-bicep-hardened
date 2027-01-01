@@ -18,6 +18,26 @@ Migración de ARM JSON a Bicep completa para los cuatro patrones originales
 creciendo con patrones nuevos de networking, datos y AKS. Ver
 [CHANGELOG](./CHANGELOG.md).
 
+## Templates
+
+Cada template tiene su página con diagrama, controles de seguridad, tabla de
+parámetros y outputs:
+
+| Template | Qué despliega |
+| --- | --- |
+| [`webapp`](docs/templates/webapp.md) | App Service baseline |
+| [`webapp-redis`](docs/templates/webapp-redis.md) | Web App + Redis, secretos en Key Vault |
+| [`webapp-frontdoor`](docs/templates/webapp-frontdoor.md) | Web App detrás de Front Door Premium + WAF |
+| [`jenkins`](docs/templates/jenkins.md) | VM Jenkins con SSH restringido |
+| [`storage-private`](docs/templates/storage-private.md) | Storage Account solo por private endpoint |
+| [`sql-private`](docs/templates/sql-private.md) | Azure SQL Entra ID-only + private endpoint |
+| [`firewall-hub-spoke`](docs/templates/firewall-hub-spoke.md) | Hub-spoke con Azure Firewall |
+| [`aks-baseline`](docs/templates/aks-baseline.md) | AKS privado con Entra ID + Azure RBAC |
+| [`container-apps-private`](docs/templates/container-apps-private.md) | Container Apps interno + ACR privado |
+
+Las tablas de parámetros salen de los `@description` de cada `.bicep`: al
+cambiar un parámetro, actualizar también su página.
+
 ## Arquitectura
 
 Cuatro patrones de infraestructura, cada uno migrado de ARM JSON a Bicep:
