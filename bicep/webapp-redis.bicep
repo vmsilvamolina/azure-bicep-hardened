@@ -1,16 +1,19 @@
 import { allMetrics } from 'modules/diagnostics.bicep'
 
 @minLength(2)
+@description('Nombre base de los recursos (plan, web app, Redis, Key Vault)')
 param appName string
 
 @description('SKU del App Service Plan')
 param appServicePlanSku string = 'S1'
 
+@description('Región de los recursos. Default: la del resource group')
 param location string = resourceGroup().location
 
 @allowed(['Basic', 'Standard', 'Premium'])
 param redisSku string = 'Standard'
 
+@description('Tamaño del cache dentro del SKU (0-6)')
 param redisCapacity int = 1
 
 @description('Resource ID del Log Analytics workspace (opcional, vacío = sin diagnostics)')

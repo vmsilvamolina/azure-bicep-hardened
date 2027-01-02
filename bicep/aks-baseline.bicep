@@ -1,8 +1,10 @@
 import { allMetrics, logsEnabled } from 'modules/diagnostics.bicep'
 
 @minLength(3)
+@description('Nombre del cluster; también se usa como DNS prefix y prefijo de la VNet/workspace propios')
 param clusterName string
 
+@description('Región de los recursos. Default: la del resource group')
 param location string = resourceGroup().location
 
 @description('Resource ID de una subnet existente para los nodos. Vacío = el template crea su propia VNet')
@@ -32,6 +34,7 @@ param nodeMaxCount int = 5
 @description('Zonas de disponibilidad del node pool. Vacío en regiones sin zonas.')
 param availabilityZones string[] = ['1', '2', '3']
 
+@description('Versión minor de Kubernetes (ej: 1.36). Los patches los aplica el auto-upgrade')
 param kubernetesVersion string = '1.36'
 
 @description('Día de la ventana de mantenimiento para upgrades automáticos (cluster y OS de nodos)')

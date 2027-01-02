@@ -18,6 +18,7 @@ param allowedSshSourceCidr string
 @description('Prefijo DNS único para la IP pública')
 param dnsPrefix string = vmName
 
+@description('Región de los recursos. Default: la del resource group')
 param location string = resourceGroup().location
 
 @description('Resource ID del Log Analytics workspace (opcional, vacío = sin diagnostics)')
